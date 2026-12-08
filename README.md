@@ -2,6 +2,10 @@
 
 A React web app that connects people who want to donate items with people who need them. Users register, post a donation, search existing donations, and get matched automatically by category and district.
 
+**Live demo:** [https://adisasportas.github.io/donation-matching-platform](https://adisasportas.github.io/donation-matching-platform/)
+
+![Donation Matching Platform](docs/screenshot.png)
+
 ## Features
 
 - Registration and login (Firebase Authentication), with protected routes for signed-in users
