@@ -23,3 +23,13 @@
 .footer .copyright {
   margin-bottom: 10px; /* Adds 10px of margin below the copyright text to separate it from the bottom of the footer. */
 }
+
+.footer .link-container .text-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer .link-container .text-link:hover {
+  text-decoration: underline;
+}
