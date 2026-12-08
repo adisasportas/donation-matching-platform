@@ -1,4 +1,5 @@
-body, html {
+body,
+html {
   margin: 0; /* Removes default margin */
   padding: 0; /* Removes default padding */
   width: 100%; /* Ensures content takes up full width */
@@ -70,7 +71,9 @@ body, html {
   width: calc(33.333% - 40px); /* Sets the width of each card */
   box-sizing: border-box; /* Includes padding and borders in the element's total width and height */
   text-align: center; /* Centers text */
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effects */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease; /* Smooth transition for hover effects */
   border: 1px solid #e0e0e0; /* Light gray border */
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
 }
@@ -102,7 +105,8 @@ body, html {
   margin-bottom: 20px; /* Adds space below the controls */
 }
 
-.edit-mode-btn, .add-org-btn {
+.edit-mode-btn,
+.add-org-btn {
   padding: 10px 20px; /* Padding inside the buttons */
   margin-right: 10px; /* Adds space between buttons */
   font-size: 16px; /* Font size for button text */
@@ -136,7 +140,6 @@ body, html {
   margin-top: -10px; /* Negative margin to bring closer to input */
   margin-bottom: 10px; /* Adds space below the error */
 }
-
 
 .admin-buttons {
   display: flex; /* Uses flexbox for layout */
@@ -236,7 +239,9 @@ body, html {
   gap: 20px; /* Adds space between form fields */
 }
 
-.form-container input, .form-container textarea, .form-container select {
+.form-container input,
+.form-container textarea,
+.form-container select {
   margin-bottom: 15px; /* Adds space below each element */
   padding: 12px; /* Adds padding inside the elements */
   border: 1px solid #ddd; /* Light gray border */
@@ -255,21 +260,21 @@ body, html {
   margin-right: 15px; /* Adds space between buttons */
 }
 
-.form-container button[type="submit"] {
+.form-container button[type='submit'] {
   background-color: #4caf50; /* Green background */
   color: white; /* White text color */
 }
 
-.form-container button[type="submit"]:hover {
+.form-container button[type='submit']:hover {
   background-color: #45a049; /* Darker green on hover */
 }
 
-.form-container button[type="button"] {
+.form-container button[type='button'] {
   background-color: #f44336; /* Red background */
   color: white; /* White text color */
 }
 
-.form-container button[type="button"]:hover {
+.form-container button[type='button']:hover {
   background-color: #e53935; /* Darker red on hover */
 }
 
@@ -289,7 +294,6 @@ body, html {
   align-items: center; /* Centers checkboxes vertically */
   gap: 5px; /* Adds space between checkbox and label text */
 }
-
 
 .manage-donation-types-btn {
   background-color: #0e3251; /* צבע רקע */

@@ -6,14 +6,12 @@
 //
 // This check only controls what the UI shows. Real protection comes from the
 // Firestore security rules in firestore.rules, which use the same UID.
-export const ADMIN_UID = "CzdRCmUwf4PH3SZAtf4mFEGx7ON2";
+export const ADMIN_UID = 'CzdRCmUwf4PH3SZAtf4mFEGx7ON2';
 
 // Accepts a Firebase Auth user, a Firestore user profile, or a plain UID.
 export const isAdmin = (userOrUid) => {
   if (!userOrUid) return false;
   const uid =
-    typeof userOrUid === "string"
-      ? userOrUid
-      : userOrUid.uid || userOrUid.id || userOrUid.docId;
+    typeof userOrUid === 'string' ? userOrUid : userOrUid.uid || userOrUid.id || userOrUid.docId;
   return uid === ADMIN_UID;
 };

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
-import "../screensCSS/Settings.css";
-import { firebase } from "../../services/firebase/FireStore";
+import React, { useState, useEffect } from 'react';
+import '../screensCSS/Settings.css';
+import { firebase } from '../../services/firebase/FireStore';
 import {
   doc,
   getDoc,
@@ -12,12 +12,12 @@ import {
   getDocs,
   collection,
   deleteField,
-} from "firebase/firestore";
-import { useUser } from "../../services/contexts/UserContext";
-import { getAuth, deleteUser, updatePassword } from "firebase/auth";
-import * as XLSX from "xlsx";
-import { saveAs } from "file-saver";
-import { isAdmin as isAdminUser } from "../../services/admin";
+} from 'firebase/firestore';
+import { useUser } from '../../services/contexts/UserContext';
+import { getAuth, deleteUser, updatePassword } from 'firebase/auth';
+import * as XLSX from 'xlsx';
+import { saveAs } from 'file-saver';
+import { isAdmin as isAdminUser } from '../../services/admin';
 
 // Removes password fields so they are never shown or written to Firestore.
 // Older accounts may still have them stored; `deleteField()` clears them.
@@ -30,15 +30,15 @@ const clearLegacyPasswords = {
 function Settings() {
   // Component-level state management
   const [profile, setProfile] = useState({
-    fullName: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    phone: "",
-    district: "",
+    fullName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    phone: '',
+    district: '',
     subscribe: false,
   }); // State to store the profile information of the current user.
-  const [searchEmail, setSearchEmail] = useState(""); // State to store the email input for searching users.
+  const [searchEmail, setSearchEmail] = useState(''); // State to store the email input for searching users.
   const [searchedUser, setSearchedUser] = useState(null); // State to store the details of the searched user.
   const { user } = useUser(); // Get the current user from the useUser context.
   const [isAdmin, setIsAdmin] = useState(false); // State to determine if the current user is an admin.
@@ -49,12 +49,12 @@ function Settings() {
   useEffect(() => {
     const fetchProfile = async () => {
       if (!user.docId) {
-        console.error("No document ID found in user context");
+        console.error('No document ID found in user context');
         return;
       }
 
       try {
-        const userDocRef = doc(firebase, "users", user.docId); // Reference the user's document in Firestore.
+        const userDocRef = doc(firebase, 'users', user.docId); // Reference the user's document in Firestore.
         const docSnap = await getDoc(userDocRef); // Fetch the user's document.
         if (docSnap.exists()) {
           const userData = docSnap.data(); // Get the user data from the document.
@@ -62,16 +62,16 @@ function Settings() {
           setProfile((prevProfile) => ({
             ...prevProfile,
             ...stripPasswords(userData),
-            password: "",
-            confirmPassword: "",
+            password: '',
+            confirmPassword: '',
           }));
 
           setIsAdmin(isAdminUser(docSnap.id));
         } else {
-          console.error("No such document!");
+          console.error('No such document!');
         }
       } catch (error) {
-        console.error("Error fetching user data:", error);
+        console.error('Error fetching user data:', error);
       }
     };
 
@@ -84,7 +84,7 @@ function Settings() {
     const { name, value, type, checked } = e.target;
     setProfile((prevProfile) => ({
       ...prevProfile,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: type === 'checkbox' ? checked : value,
     })); // Update the corresponding field in the profile state.
   };
 
@@ -92,23 +92,23 @@ function Settings() {
   const handleSubmit = async (e) => {
     e.preventDefault(); // Prevent the default form submission behavior.
     if (!user.docId) {
-      console.error("No document ID found in user context");
+      console.error('No document ID found in user context');
       return;
     }
 
     // A new password is optional; when given it is changed in Firebase Auth only.
     if (profile.password || profile.confirmPassword) {
       if (profile.password !== profile.confirmPassword) {
-        alert("Passwords do not match.");
+        alert('Passwords do not match.');
         return;
       }
       if (profile.password.length < 8) {
-        alert("Password must be at least 8 characters.");
+        alert('Password must be at least 8 characters.');
         return;
       }
     }
 
-    const userDocRef = doc(firebase, "users", user.docId); // Reference the user's document in Firestore.
+    const userDocRef = doc(firebase, 'users', user.docId); // Reference the user's document in Firestore.
 
     try {
       if (profile.password) {
@@ -119,14 +119,14 @@ function Settings() {
         ...stripPasswords(profile),
         ...clearLegacyPasswords,
       });
-      setProfile((prev) => ({ ...prev, password: "", confirmPassword: "" }));
-      alert("Profile updated successfully!"); // Show a success alert.
+      setProfile((prev) => ({ ...prev, password: '', confirmPassword: '' }));
+      alert('Profile updated successfully!'); // Show a success alert.
     } catch (error) {
-      console.error("Error updating profile:", error);
-      if (error.code === "auth/requires-recent-login") {
-        alert("For security, please log out and log in again before changing your password.");
+      console.error('Error updating profile:', error);
+      if (error.code === 'auth/requires-recent-login') {
+        alert('For security, please log out and log in again before changing your password.');
       } else {
-        alert("Failed to update profile. Please try again."); // Show an error alert if the update fails.
+        alert('Failed to update profile. Please try again.'); // Show an error alert if the update fails.
       }
     }
   };
@@ -134,7 +134,7 @@ function Settings() {
   // Function to generate an Excel report of users by district
   const handleGenerateExcelReport = async () => {
     try {
-      const querySnapshot = await getDocs(collection(firebase, "users")); // Fetch all user documents from the "users" collection.
+      const querySnapshot = await getDocs(collection(firebase, 'users')); // Fetch all user documents from the "users" collection.
       const districtCounts = {}; // Initialize an object to count users by district.
 
       querySnapshot.forEach((doc) => {
@@ -156,31 +156,28 @@ function Settings() {
 
       const worksheet = XLSX.utils.json_to_sheet(data);
       const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "District Report"); // Create an Excel worksheet and workbook and append the data.
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'District Report'); // Create an Excel worksheet and workbook and append the data.
 
       const excelBuffer = XLSX.write(workbook, {
-        bookType: "xlsx",
-        type: "array",
+        bookType: 'xlsx',
+        type: 'array',
       });
       const blob = new Blob([excelBuffer], {
-        type: "application/octet-stream",
+        type: 'application/octet-stream',
       });
-      saveAs(blob, "DistrictReport.xlsx"); // Convert the Excel data to a blob and save it as a file.
+      saveAs(blob, 'DistrictReport.xlsx'); // Convert the Excel data to a blob and save it as a file.
 
-      alert("Excel report generated successfully!"); // Show a success alert.
+      alert('Excel report generated successfully!'); // Show a success alert.
     } catch (error) {
-      console.error("Error generating Excel report:", error);
-      alert("Failed to generate report. Please try again."); // Show an error alert if the report generation fails.
+      console.error('Error generating Excel report:', error);
+      alert('Failed to generate report. Please try again.'); // Show an error alert if the report generation fails.
     }
   };
 
   // Function to search for a user by email
   const handleSearch = async () => {
     try {
-      const q = query(
-        collection(firebase, "users"),
-        where("email", "==", searchEmail)
-      ); // Create a query to find a user with the specified email.
+      const q = query(collection(firebase, 'users'), where('email', '==', searchEmail)); // Create a query to find a user with the specified email.
       const querySnapshot = await getDocs(q); // Execute the query and get the matching documents.
 
       if (!querySnapshot.empty) {
@@ -191,24 +188,24 @@ function Settings() {
         }); // Update the searchedUser state with the found user's data.
       } else {
         // Show an alert if no user is found and reset the searchedUser state.
-        alert("No user found with this email");
+        alert('No user found with this email');
         setSearchedUser(null);
       }
     } catch (error) {
-      console.error("Error searching for user:", error);
-      alert("Failed to search for user. Please try again."); // Show an error alert if the search fails.
+      console.error('Error searching for user:', error);
+      alert('Failed to search for user. Please try again.'); // Show an error alert if the search fails.
     }
   };
 
   // Function to update the searched user's information
   const handleUpdateSearchedUser = async () => {
     if (!searchedUser || !searchedUser.docId) {
-      console.error("No document ID found for the searched user");
+      console.error('No document ID found for the searched user');
       return;
     }
 
     // Reference the document of the searched user in Firestore.
-    const userDocRef = doc(firebase, "users", searchedUser.docId);
+    const userDocRef = doc(firebase, 'users', searchedUser.docId);
 
     try {
       const { docId, ...fields } = searchedUser;
@@ -216,68 +213,64 @@ function Settings() {
         ...stripPasswords(fields),
         ...clearLegacyPasswords,
       }); // Update the user's document with the new data.
-      alert("User updated successfully!"); // Show a success alert.
+      alert('User updated successfully!'); // Show a success alert.
     } catch (error) {
-      console.error("Error updating user:", error);
-      alert("Failed to update user. Please try again."); // Show an error alert if the update fails.
+      console.error('Error updating user:', error);
+      alert('Failed to update user. Please try again.'); // Show an error alert if the update fails.
     }
   };
 
   // Function to delete the searched user from Firestore and log the deletion
   const handleDeleteUser = async () => {
     if (!searchedUser || !searchedUser.docId) {
-      alert("No user selected for deletion.");
+      alert('No user selected for deletion.');
       return;
     }
 
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this user?"
-    ); // Show a confirmation dialog before deleting.
+    const confirmDelete = window.confirm('Are you sure you want to delete this user?'); // Show a confirmation dialog before deleting.
 
     if (confirmDelete) {
       try {
-        const userDocRef = doc(firebase, "users", searchedUser.docId);
+        const userDocRef = doc(firebase, 'users', searchedUser.docId);
         await deleteDoc(userDocRef); // Delete the user's document from Firestore.
 
-        const deletedUserDocRef = doc(collection(firebase, "deletedUsers"));
+        const deletedUserDocRef = doc(collection(firebase, 'deletedUsers'));
         await setDoc(deletedUserDocRef, {
           ...stripPasswords(searchedUser),
           deletedAt: new Date().toISOString(),
         }); // Log the deletion by creating a document in the "deletedUsers" collection.
 
-        alert("User deleted and added to deleted users list successfully!");
+        alert('User deleted and added to deleted users list successfully!');
         setSearchedUser(null); // Show a success alert and reset the searchedUser state.
       } catch (error) {
-        console.error("Error deleting user:", error);
-        alert("Failed to delete user. Please try again."); // Show an error alert if the deletion fails.
+        console.error('Error deleting user:', error);
+        alert('Failed to delete user. Please try again.'); // Show an error alert if the deletion fails.
       }
     }
   };
 
   // Function to delete the current user's account from Firestore and Firebase Authentication
   const handleDeleteAccount = async () => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete your account?"
-    ); // Show a confirmation dialog before deleting the account.
+    const confirmDelete = window.confirm('Are you sure you want to delete your account?'); // Show a confirmation dialog before deleting the account.
 
     if (confirmDelete) {
       try {
-        const userDocRef = doc(firebase, "users", user.docId);
+        const userDocRef = doc(firebase, 'users', user.docId);
         await deleteDoc(userDocRef); // Delete the current user's document from Firestore.
 
         const currentUser = auth.currentUser;
         if (currentUser) {
           await deleteUser(currentUser); // Delete the current user from Firebase Authentication.
         } else {
-          throw new Error("No authenticated user found");
+          throw new Error('No authenticated user found');
         }
 
-        alert("Account deleted successfully!");
+        alert('Account deleted successfully!');
         auth.signOut();
-        window.location.href = "/"; // Show a success alert, sign out the user, and redirect to the homepage.
+        window.location.href = '/'; // Show a success alert, sign out the user, and redirect to the homepage.
       } catch (error) {
-        console.error("Error deleting account:", error);
-        alert("Failed to delete account. Please try again."); // Show an error alert if the deletion fails.
+        console.error('Error deleting account:', error);
+        alert('Failed to delete account. Please try again.'); // Show an error alert if the deletion fails.
       }
     }
   };
@@ -296,9 +289,7 @@ function Settings() {
         trump: 0,
       }; // Initialize an object to count donations by category.
 
-      const querySnapshot = await getDocs(
-        collection(firebase, "DataDonations")
-      ); // Fetch all donation documents from the "DataDonations" collection.
+      const querySnapshot = await getDocs(collection(firebase, 'DataDonations')); // Fetch all donation documents from the "DataDonations" collection.
 
       querySnapshot.forEach((doc) => {
         const donationData = doc.data();
@@ -320,31 +311,29 @@ function Settings() {
       const worksheet = XLSX.utils.json_to_sheet(data);
       const workbook = XLSX.utils.book_new();
       // Create an Excel worksheet and workbook and append the data.
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Donation Report");
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Donation Report');
 
       const excelBuffer = XLSX.write(workbook, {
-        bookType: "xlsx",
-        type: "array",
+        bookType: 'xlsx',
+        type: 'array',
       });
       const blob = new Blob([excelBuffer], {
-        type: "application/octet-stream",
+        type: 'application/octet-stream',
       });
-      saveAs(blob, "DonationReport.xlsx"); // Convert the Excel data to a blob and save it as a file.
+      saveAs(blob, 'DonationReport.xlsx'); // Convert the Excel data to a blob and save it as a file.
 
-      alert("Donation report generated successfully!"); // Show a success alert.
+      alert('Donation report generated successfully!'); // Show a success alert.
     } catch (error) {
-      console.error("Error generating donation report:", error);
-      alert("Failed to generate donation report. Please try again."); // Show an error alert if the report generation fails.
+      console.error('Error generating donation report:', error);
+      alert('Failed to generate donation report. Please try again.'); // Show an error alert if the report generation fails.
     }
   };
 
   // Function to generate an Excel report of donations made by each user
   const handleGenerateUserDonationReport = async () => {
     try {
-      const querySnapshot = await getDocs(
-        collection(firebase, "DataDonations")
-      );
-      const usersSnapshot = await getDocs(collection(firebase, "users")); // Fetch all donation and user documents from Firestore.
+      const querySnapshot = await getDocs(collection(firebase, 'DataDonations'));
+      const usersSnapshot = await getDocs(collection(firebase, 'users')); // Fetch all donation and user documents from Firestore.
 
       const usersMap = {}; // Create a mapping of users by their ID.
       usersSnapshot.forEach((doc) => {
@@ -365,10 +354,10 @@ function Settings() {
 
         if (user) {
           data.push({
-            UserName: user.fullName || "Unknown",
-            Phone: user.phone || "Unknown",
-            Email: user.email || "Unknown",
-            Category: donationData.category || "Unknown",
+            UserName: user.fullName || 'Unknown',
+            Phone: user.phone || 'Unknown',
+            Email: user.email || 'Unknown',
+            Category: donationData.category || 'Unknown',
           });
         }
       }); // Iterate over each donation document and match it to a user from the usersMap, then add the data to the array.
@@ -376,21 +365,21 @@ function Settings() {
       const worksheet = XLSX.utils.json_to_sheet(data);
       const workbook = XLSX.utils.book_new();
       // Create an Excel worksheet and workbook and append the data.
-      XLSX.utils.book_append_sheet(workbook, worksheet, "User Donation Report");
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'User Donation Report');
 
       const excelBuffer = XLSX.write(workbook, {
-        bookType: "xlsx",
-        type: "array",
+        bookType: 'xlsx',
+        type: 'array',
       });
       const blob = new Blob([excelBuffer], {
-        type: "application/octet-stream",
+        type: 'application/octet-stream',
       });
-      saveAs(blob, "UserDonationReport.xlsx"); // Convert the Excel data to a blob and save it as a file.
+      saveAs(blob, 'UserDonationReport.xlsx'); // Convert the Excel data to a blob and save it as a file.
 
-      alert("User donation report generated successfully!"); // Show a success alert.
+      alert('User donation report generated successfully!'); // Show a success alert.
     } catch (error) {
-      console.error("Error generating user donation report:", error);
-      alert("Failed to generate user donation report. Please try again."); // Show an error alert if the report generation fails.
+      console.error('Error generating user donation report:', error);
+      alert('Failed to generate user donation report. Please try again.'); // Show an error alert if the report generation fails.
     }
   };
 
@@ -416,7 +405,7 @@ function Settings() {
                   <label htmlFor="password">New Password:</label>
                   <input
                     id="password"
-                    type={showPassword ? "text" : "password"}
+                    type={showPassword ? 'text' : 'password'}
                     name="password"
                     value={profile.password}
                     onChange={handleChange}
@@ -428,7 +417,7 @@ function Settings() {
                   <label htmlFor="confirmPassword">Confirm New Password:</label>
                   <input
                     id="confirmPassword"
-                    type={showPassword ? "text" : "password"}
+                    type={showPassword ? 'text' : 'password'}
                     autoComplete="new-password"
                     name="confirmPassword"
                     value={profile.confirmPassword}
@@ -459,13 +448,7 @@ function Settings() {
                 </div>
                 <div className="form-control">
                   <label htmlFor="email">Email Address:</label>
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    value={profile.email}
-                    disabled
-                  />
+                  <input id="email" type="email" name="email" value={profile.email} disabled />
                 </div>
                 <div className="form-control">
                   <label htmlFor="district">District:</label>
@@ -480,9 +463,7 @@ function Settings() {
                     <option value="North District">North District</option>
                     <option value="Central District">Central District</option>
                     <option value="South District">South District</option>
-                    <option value="Jerusalem District">
-                      Jerusalem District
-                    </option>
+                    <option value="Jerusalem District">Jerusalem District</option>
                     <option value="Eilat District">Eilat District</option>
                   </select>
                 </div>
@@ -492,11 +473,7 @@ function Settings() {
               <button type="submit" className="save-button">
                 Save
               </button>
-              <button
-                type="button"
-                className="delete-button"
-                onClick={handleDeleteAccount}
-              >
+              <button type="button" className="delete-button" onClick={handleDeleteAccount}>
                 Delete My Account
               </button>
             </div>
@@ -509,32 +486,16 @@ function Settings() {
                 <h3>Admin Details</h3>
                 <div className="form-control">
                   <label htmlFor="adminEmail">Email:</label>
-                  <input
-                    id="adminEmail"
-                    type="email"
-                    value={user.email}
-                    disabled
-                  />
+                  <input id="adminEmail" type="email" value={user.email} disabled />
                 </div>
                 <div className="form-control">
                   <label htmlFor="adminUserName">Username:</label>
-                  <input
-                    id="adminUserName"
-                    type="text"
-                    value={user.userName}
-                    disabled
-                  />
+                  <input id="adminUserName" type="text" value={user.userName} disabled />
                 </div>
-                <button
-                  className="generate-report-button"
-                  onClick={handleGenerateExcelReport}
-                >
+                <button className="generate-report-button" onClick={handleGenerateExcelReport}>
                   Generate Distric User Excel Report
                 </button>
-                <button
-                  className="generate-report-button"
-                  onClick={handleGenerateDonationReport}
-                >
+                <button className="generate-report-button" onClick={handleGenerateDonationReport}>
                   Generate Donation Excel Report
                 </button>
                 <button
@@ -620,13 +581,9 @@ function Settings() {
                       >
                         <option value="">Select a district</option>
                         <option value="North District">North District</option>
-                        <option value="Center District">
-                          Central District
-                        </option>
+                        <option value="Center District">Central District</option>
                         <option value="South District">South District</option>
-                        <option value="Jerusalem District">
-                          Jerusalem District
-                        </option>
+                        <option value="Jerusalem District">Jerusalem District</option>
                         <option value="Eilat District">Eilat District</option>
                       </select>
                     </div>

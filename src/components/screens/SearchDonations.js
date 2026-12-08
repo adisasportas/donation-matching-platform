@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   getDocs,
   collection,
@@ -7,14 +7,14 @@ import {
   deleteDoc,
   doc,
   updateDoc,
-} from "firebase/firestore";
-import "../screensCSS/SearchDonations.css";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useUser } from "../../services/contexts/UserContext";
-import { RxSwitch } from "react-icons/rx";
-import { useForm } from "react-hook-form";
-import { isAdmin as isAdminUser } from "../../services/admin";
+} from 'firebase/firestore';
+import '../screensCSS/SearchDonations.css';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useUser } from '../../services/contexts/UserContext';
+import { RxSwitch } from 'react-icons/rx';
+import { useForm } from 'react-hook-form';
+import { isAdmin as isAdminUser } from '../../services/admin';
 
 function SearchDonations() {
   const { user: currentUser } = useUser(); // Destructure the current user from the useUser context.
@@ -25,13 +25,13 @@ function SearchDonations() {
   const [showForm, setShowForm] = useState(false); // State to control the visibility of the form for adding/editing organizations.
   const [newAssoc, setNewAssoc] = useState({
     IdAssociations: Date.now(), // Unique ID for the new association.
-    addressAssociations: "", // Address of the association.
-    district: "", // District where the association is located.
+    addressAssociations: '', // Address of the association.
+    district: '', // District where the association is located.
     donationRequest: [], // List of donation requests by the association.
-    information: "", // Additional information about the association.
-    nameAssociations: "", // Name of the association.
-    phoneAssociations: "", // Phone number of the association.
-    riting: "", // Rating of the association.
+    information: '', // Additional information about the association.
+    nameAssociations: '', // Name of the association.
+    phoneAssociations: '', // Phone number of the association.
+    riting: '', // Rating of the association.
   });
   const [editingAssoc, setEditingAssoc] = useState(false); // State to indicate if an association is being edited.
   const [editingDocId, setEditingDocId] = useState(null); // State to store the document ID of the association being edited.
@@ -41,20 +41,20 @@ function SearchDonations() {
     formState: { errors }, // Destructure errors object from form state to handle validation errors.
   } = useForm();
   const [showDonationTypeForm, setShowDonationTypeForm] = useState(false); // State for donation type form
-  const [donationType, setDonationType] = useState({ name: "", title: "" }); // State for donation type data
+  const [donationType, setDonationType] = useState({ name: '', title: '' }); // State for donation type data
   const [donationTypes, setDonationTypes] = useState([]);
 
   useEffect(() => {
-    console.log("useEffect called with currentUser:", currentUser); // Log the current user when useEffect is called.
+    console.log('useEffect called with currentUser:', currentUser); // Log the current user when useEffect is called.
 
     // Function to check if the current user has admin rights
     setIsAdmin(isAdminUser(currentUser));
 
     // Function to fetch the list of associations from Firestore
     const fetchAssociations = async () => {
-      console.log("Fetching associations"); // Log that associations are being fetched.
+      console.log('Fetching associations'); // Log that associations are being fetched.
       const db = getFirestore(); // Initialize Firestore.
-      const assocsRef = collection(db, "Associations"); // Reference the "Associations" collection in Firestore.
+      const assocsRef = collection(db, 'Associations'); // Reference the "Associations" collection in Firestore.
 
       try {
         const querySnapshot = await getDocs(assocsRef); // Get all documents from the "Associations" collection.
@@ -62,10 +62,10 @@ function SearchDonations() {
           id: doc.id,
           ...doc.data(),
         })); // Map the documents to an array of association objects.
-        console.log("Associations fetched:", assocsArray); // Log the fetched associations.
+        console.log('Associations fetched:', assocsArray); // Log the fetched associations.
         setAssociations(assocsArray); // Update the state with the fetched associations.
       } catch (error) {
-        console.error("Error fetching associations:", error); // Log any errors that occur while fetching associations.
+        console.error('Error fetching associations:', error); // Log any errors that occur while fetching associations.
       }
     };
 
@@ -109,52 +109,50 @@ function SearchDonations() {
   const handleAddOrganization = async (e) => {
     const db = getFirestore(); // Initialize Firestore.
     try {
-      await addDoc(collection(db, "Associations"), newAssoc); // Add the new organization to the "Associations" collection in Firestore.
-      toast.success("Organization added successfully!"); // Display a success notification.
+      await addDoc(collection(db, 'Associations'), newAssoc); // Add the new organization to the "Associations" collection in Firestore.
+      toast.success('Organization added successfully!'); // Display a success notification.
       setNewAssoc({
         IdAssociations: Date.now(),
-        addressAssociations: "",
-        district: "",
+        addressAssociations: '',
+        district: '',
         donationRequest: [],
-        information: "",
-        nameAssociations: "",
-        phoneAssociations: "",
-        riting: "",
+        information: '',
+        nameAssociations: '',
+        phoneAssociations: '',
+        riting: '',
       }); // Reset the form fields after adding the organization.
       setShowForm(false); // Hide the form after submission.
       setEditingAssoc(false); // Reset the editing state.
       setEditingDocId(null); // Reset the document ID being edited.
 
-      const querySnapshot = await getDocs(collection(db, "Associations"));
+      const querySnapshot = await getDocs(collection(db, 'Associations'));
       const assocsArray = querySnapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
       setAssociations(assocsArray); // Update the state with the new list of associations.
     } catch (error) {
-      console.error("Error adding organization:", error); // Log any errors that occur while adding an organization.
-      toast.error("Failed to add organization."); // Display an error notification if the addition fails.
+      console.error('Error adding organization:', error); // Log any errors that occur while adding an organization.
+      toast.error('Failed to add organization.'); // Display an error notification if the addition fails.
     }
   };
 
   // Function to handle the deletion of an organization from Firestore
   const handleDeleteOrganization = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this organization?"
-    ); // Show a confirmation dialog before deleting.
+    const confirmDelete = window.confirm('Are you sure you want to delete this organization?'); // Show a confirmation dialog before deleting.
     if (confirmDelete) {
       // Proceed with deletion if the user confirms.
       const db = getFirestore(); // Initialize Firestore.
       try {
-        await deleteDoc(doc(db, "Associations", id)); // Delete the organization document from Firestore.
-        toast.success("Organization deleted successfully!"); // Display a success notification.
+        await deleteDoc(doc(db, 'Associations', id)); // Delete the organization document from Firestore.
+        toast.success('Organization deleted successfully!'); // Display a success notification.
         setAssociations(associations.filter((assoc) => assoc.id !== id)); // Update the state by removing the deleted organization.
         setTimeout(() => {
           setSelectedAssoc(null); // Deselect the association after deletion.
         }, 1500);
       } catch (error) {
-        console.error("Error deleting organization:", error); // Log any errors that occur while deleting the organization.
-        toast.error("Failed to delete organization."); // Display an error notification if the deletion fails.
+        console.error('Error deleting organization:', error); // Log any errors that occur while deleting the organization.
+        toast.error('Failed to delete organization.'); // Display an error notification if the deletion fails.
       }
     }
   };
@@ -163,24 +161,24 @@ function SearchDonations() {
   const handleEditOrganization = async (e) => {
     const db = getFirestore(); // Initialize Firestore.
     try {
-      const orgRef = doc(db, "Associations", editingDocId); // Reference the document of the organization being edited.
+      const orgRef = doc(db, 'Associations', editingDocId); // Reference the document of the organization being edited.
       await updateDoc(orgRef, newAssoc); // Update the organization document with the new data.
-      toast.success("Organization updated successfully!"); // Display a success notification.
+      toast.success('Organization updated successfully!'); // Display a success notification.
       setNewAssoc({
         IdAssociations: Date.now(),
-        addressAssociations: "",
-        district: "",
+        addressAssociations: '',
+        district: '',
         donationRequest: [],
-        information: "",
-        nameAssociations: "",
-        phoneAssociations: "",
-        riting: "",
+        information: '',
+        nameAssociations: '',
+        phoneAssociations: '',
+        riting: '',
       }); // Reset the form fields after updating the organization.
       setShowForm(false); // Hide the form after submission.
       setEditingAssoc(false); // Reset the editing state.
       setEditingDocId(null); // Reset the document ID being edited.
 
-      const querySnapshot = await getDocs(collection(db, "Associations"));
+      const querySnapshot = await getDocs(collection(db, 'Associations'));
       const assocsArray = querySnapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
@@ -190,8 +188,8 @@ function SearchDonations() {
         setSelectedAssoc(null); // Deselect the association after editing.
       }, 1500);
     } catch (error) {
-      console.error("Error updating organization:", error); // Log any errors that occur while updating the organization.
-      toast.error("Failed to update organization."); // Display an error notification if the update fails.
+      console.error('Error updating organization:', error); // Log any errors that occur while updating the organization.
+      toast.error('Failed to update organization.'); // Display an error notification if the update fails.
     }
   };
 
@@ -217,34 +215,34 @@ function SearchDonations() {
     try {
       const sanitizedDonationType = {
         ...donationType,
-        name: donationType.name.replace(/\s+/g, "").toLowerCase(),
+        name: donationType.name.replace(/\s+/g, '').toLowerCase(),
         title: donationType.title
-          .split(" ")
+          .split(' ')
           .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-          .join(" "),
+          .join(' '),
       };
-      await addDoc(collection(db, "donationTypes"), sanitizedDonationType);
-      toast.success("Donation type added successfully!");
+      await addDoc(collection(db, 'donationTypes'), sanitizedDonationType);
+      toast.success('Donation type added successfully!');
       setShowDonationTypeForm(false); // Hide form after adding
-      setDonationType({ name: "", title: "" }); // Reset form fields
+      setDonationType({ name: '', title: '' }); // Reset form fields
     } catch (error) {
-      console.error("Error adding donation type:", error);
-      toast.error("Failed to add donation type.");
+      console.error('Error adding donation type:', error);
+      toast.error('Failed to add donation type.');
     }
   };
 
   useEffect(() => {
     const fetchDonationTypes = async () => {
       const db = getFirestore(); // Connect to Firestore
-      const donationTypesRef = collection(db, "donationTypes"); // Reference to the correct collection
+      const donationTypesRef = collection(db, 'donationTypes'); // Reference to the correct collection
 
       try {
         const querySnapshot = await getDocs(donationTypesRef); // Fetch the documents
         const typesArray = querySnapshot.docs.map((doc) => doc.data()); // Map the data to an array
-        console.log("Donation Types fetched:", typesArray); // Check the fetched data in the console
+        console.log('Donation Types fetched:', typesArray); // Check the fetched data in the console
         setDonationTypes(typesArray); // Update the state with the fetched types
       } catch (error) {
-        console.error("Error fetching donation types:", error); // Handle errors if fetching fails
+        console.error('Error fetching donation types:', error); // Handle errors if fetching fails
       }
     };
 
@@ -256,15 +254,15 @@ function SearchDonations() {
     const uniqueRequests = new Set(
       donationRequests.map((request) =>
         request
-          .replace(/([A-Z])/g, " $1") // Add a space before each capital letter
+          .replace(/([A-Z])/g, ' $1') // Add a space before each capital letter
           .toLowerCase() // Normalize to lowercase
           .trim()
-          .split(" ")
+          .split(' ')
           .map((word) => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize first letter of each word
-          .join(" ")
+          .join(' ')
       )
     );
-    return Array.from(uniqueRequests).join(", "); // Join unique requests with commas
+    return Array.from(uniqueRequests).join(', '); // Join unique requests with commas
   };
 
   return (
@@ -272,17 +270,14 @@ function SearchDonations() {
       <ToastContainer /> {/* Container for displaying Toast notifications */}
       {selectedAssoc && (
         <div className="overlay" onClick={() => toggleOpen(selectedAssoc)}>
-          <div
-            className="org-details centered"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="org-details centered" onClick={(e) => e.stopPropagation()}>
             {isAdmin && editMode && (
               <div
                 className="admin-buttons-wrapper"
                 style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginBottom: "20px",
+                  display: 'flex',
+                  justifyContent: 'center',
+                  marginBottom: '20px',
                 }}
               >
                 <button
@@ -291,20 +286,14 @@ function SearchDonations() {
                 >
                   Delete Organization
                 </button>
-                <button
-                  className="edit-btn"
-                  onClick={() => handleEditButtonClick(selectedAssoc)}
-                >
+                <button className="edit-btn" onClick={() => handleEditButtonClick(selectedAssoc)}>
                   Edit Organization
                 </button>
               </div>
             )}
             <h1>{selectedAssoc.nameAssociations}</h1>
             <p>Information: {selectedAssoc.information}</p>
-            <p>
-              Donation Requests:{" "}
-              {formatDonationRequests(selectedAssoc.donationRequest)}
-            </p>
+            <p>Donation Requests: {formatDonationRequests(selectedAssoc.donationRequest)}</p>
             <p>District: {selectedAssoc.district}</p>
             <p>Address: {selectedAssoc.addressAssociations}</p>
             <p>Phone: {selectedAssoc.phoneAssociations}</p>
@@ -314,10 +303,7 @@ function SearchDonations() {
       )}
       {isAdmin && (
         <div className="admin-controls">
-          <button
-            className={`edit-mode-btn ${editMode ? "active" : ""}`}
-            onClick={toggleEditMode}
-          >
+          <button className={`edit-mode-btn ${editMode ? 'active' : ''}`} onClick={toggleEditMode}>
             <RxSwitch />
           </button>
           {editMode && (
@@ -329,13 +315,13 @@ function SearchDonations() {
                   setEditingAssoc(false);
                   setNewAssoc({
                     IdAssociations: Date.now(),
-                    addressAssociations: "",
-                    district: "",
+                    addressAssociations: '',
+                    district: '',
                     donationRequest: [],
-                    information: "",
-                    nameAssociations: "",
-                    phoneAssociations: "",
-                    riting: "",
+                    information: '',
+                    nameAssociations: '',
+                    phoneAssociations: '',
+                    riting: '',
                   });
                 }}
               >
@@ -375,9 +361,7 @@ function SearchDonations() {
               required
             />
             <button onClick={handleSaveDonationType}>Save</button>
-            <button onClick={() => setShowDonationTypeForm(false)}>
-              Cancel
-            </button>
+            <button onClick={() => setShowDonationTypeForm(false)}>Cancel</button>
           </div>
         </div>
       )}
@@ -385,15 +369,11 @@ function SearchDonations() {
         <div className="form-overlay">
           <div className="form-container">
             <form
-              onSubmit={handleSubmit(
-                editingAssoc ? handleEditOrganization : handleAddOrganization
-              )}
+              onSubmit={handleSubmit(editingAssoc ? handleEditOrganization : handleAddOrganization)}
             >
-              <h2>
-                {editingAssoc ? "Edit Organization" : "Add New Organization"}
-              </h2>
+              <h2>{editingAssoc ? 'Edit Organization' : 'Add New Organization'}</h2>
               <input
-                {...register("nameAssociations", {
+                {...register('nameAssociations', {
                   required: true,
                   pattern: /^[a-zA-Z\s]*$/,
                 })}
@@ -411,7 +391,7 @@ function SearchDonations() {
               )}
 
               <input
-                {...register("addressAssociations", {
+                {...register('addressAssociations', {
                   required: true,
                   pattern: /^[a-zA-Z0-9\s,.'-]{3,}$/,
                 })}
@@ -424,12 +404,12 @@ function SearchDonations() {
               />
               {errors.addressAssociations && (
                 <div className="error-message">
-                  * Address must be at least 3 characters long and contain only
-                  letters, numbers, and certain punctuation.
+                  * Address must be at least 3 characters long and contain only letters, numbers,
+                  and certain punctuation.
                 </div>
               )}
               <input
-                {...register("phoneAssociations", {
+                {...register('phoneAssociations', {
                   required: true,
                   pattern: /^[0-9]{10}$/,
                 })}
@@ -441,13 +421,11 @@ function SearchDonations() {
                 required
               />
               {errors.phoneAssociations && (
-                <div className="error-message">
-                  * Phone number must be exactly 10 digits.
-                </div>
+                <div className="error-message">* Phone number must be exactly 10 digits.</div>
               )}
 
               <input
-                {...register("riting", {
+                {...register('riting', {
                   required: true,
                   pattern: /^(?:[1-9][0-9]?|100)$/,
                 })}
@@ -459,9 +437,7 @@ function SearchDonations() {
                 required
               />
               {errors.riting && (
-                <div className="error-message">
-                  * Rating must be a number between 0 and 100.
-                </div>
+                <div className="error-message">* Rating must be a number between 0 and 100.</div>
               )}
 
               <select
@@ -495,9 +471,7 @@ function SearchDonations() {
                   <p>Loading donation types...</p>
                 )}
                 {newAssoc.donationRequest.length === 0 && (
-                  <div className="error-message">
-                    * At least one service must be selected.
-                  </div>
+                  <div className="error-message">* At least one service must be selected.</div>
                 )}
               </div>
 
@@ -510,7 +484,7 @@ function SearchDonations() {
               />
 
               <button type="submit">
-                {editingAssoc ? "Update Organization" : "Add Organization"}
+                {editingAssoc ? 'Update Organization' : 'Add Organization'}
               </button>
               <button type="button" onClick={() => setShowForm(false)}>
                 Cancel
@@ -519,23 +493,16 @@ function SearchDonations() {
           </div>
         </div>
       )}
-      <div className={`org-list ${showForm ? "blurred" : ""}`}>
+      <div className={`org-list ${showForm ? 'blurred' : ''}`}>
         {associations.length > 0 ? (
           associations.map(
             (assoc) =>
               assoc &&
               assoc.donationRequest && ( // בדיקה אם assoc וה-donationRequest לא ריקים
-                <div
-                  key={assoc.id}
-                  className="org-entry"
-                  onClick={() => toggleOpen(assoc)}
-                >
+                <div key={assoc.id} className="org-entry" onClick={() => toggleOpen(assoc)}>
                   <h1>{assoc.nameAssociations}</h1>
                   <p>District: {assoc.district}</p>
-                  <p>
-                    Donation Requests:{" "}
-                    {formatDonationRequests(assoc.donationRequest)}
-                  </p>
+                  <p>Donation Requests: {formatDonationRequests(assoc.donationRequest)}</p>
                 </div>
               )
           )

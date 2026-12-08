@@ -1,40 +1,40 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import "./index.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import HomePage from "./components/screens/HomePage";
-import AboutMe from "./components/screens/AboutMe";
-import AddDonation from "./components/screens/AddDonation";
-import ConnectUs from "./components/screens/ConnectUs";
-import SearchDonations from "./components/screens/SearchDonations";
-import LogIn from "./components/screens/LogIn";
-import Registertion from "./components/screens/Registertion";
-import NotFound from "./components/screens/NotFound";
-import Footer from "./components/footer/Footer";
-import Navbar from "./components/navbar/Navbar";
-import Settings from "./components/screens/Settings";
-import Messages from "./components/screens/Messages";
-import { AuthProvider } from "../src/services/contexts/AuthContext";
-import ProtectedUserRoute from "../src/services/protectedRoute/ProtectedUserRoute";
-import { UserProvider } from "./services/contexts/UserContext";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import HomePage from './components/screens/HomePage';
+import AboutMe from './components/screens/AboutMe';
+import AddDonation from './components/screens/AddDonation';
+import ConnectUs from './components/screens/ConnectUs';
+import SearchDonations from './components/screens/SearchDonations';
+import LogIn from './components/screens/LogIn';
+import Registration from './components/screens/Registration';
+import NotFound from './components/screens/NotFound';
+import Footer from './components/footer/Footer';
+import Navbar from './components/navbar/Navbar';
+import Settings from './components/screens/Settings';
+import Messages from './components/screens/Messages';
+import { AuthProvider } from '../src/services/contexts/AuthContext';
+import ProtectedUserRoute from '../src/services/protectedRoute/ProtectedUserRoute';
+import { UserProvider } from './services/contexts/UserContext';
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+ReactDOM.createRoot(document.getElementById('root')).render(
   // Wrapping the entire app with AuthProvider for authentication state management
   <AuthProvider>
     <UserProvider>
-      {" "}
+      {' '}
       {/* Wrapping the entire app with UserProvider to manage user-related data */}
       <BrowserRouter>
-        {" "}
+        {' '}
         {/* Wrapping the app in BrowserRouter to handle routing */}
-        <Navbar />{" "}
-        {/* Navbar is placed outside Routes so it appears on every page */}
+        <Navbar /> {/* Navbar is placed outside Routes so it appears on every page */}
         <Routes>
-          {" "}
+          {' '}
           {/* Defining all the routes for the application */}
           <Route path="/" element={<HomePage />} />
           <Route path="/Log_In" element={<LogIn />} />
-          <Route path="/Registertion" element={<Registertion />} />
+          <Route path="/Registration" element={<Registration />} />
+          <Route path="/Registertion" element={<Navigate to="/Registration" replace />} />
           {/* Protected route for the AboutMe page */}
           <Route
             path="/About_Me"

@@ -38,7 +38,8 @@ h1 {
   width: 70%; /* The form takes up 70% of the parent container's width */
 }
 
-.left-column, .right-column {
+.left-column,
+.right-column {
   width: 45%; /* Each column takes up 45% of the form's width */
 }
 
@@ -47,7 +48,8 @@ h1 {
   margin-bottom: 10px; /* Spacing between labels and inputs */
 }
 
-.contact-form input, .contact-form textarea {
+.contact-form input,
+.contact-form textarea {
   width: 100%; /* The input/textarea takes up the full width of its parent */
   padding: 10px; /* Adds padding inside the input/textarea */
   margin-bottom: 20px; /* Adds spacing below each input/textarea */
@@ -67,7 +69,9 @@ h1 {
   border-radius: 5px; /* Rounds the corners of the button */
   cursor: pointer; /* Changes the cursor to a pointer on hover */
   align-self: flex-end; /* Aligns the button to the end of the form */
-  transition: background-color 0.3s ease, transform 0.3s ease; /* Adds a smooth transition effect */
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease; /* Adds a smooth transition effect */
 }
 
 .contact-form button:hover {
@@ -116,7 +120,12 @@ h1 {
 }
 
 .inquiry-item.open {
-  background-color: rgba(255, 255, 255, 0.9); /* Sets a slightly less transparent background for open inquiries */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); /* Sets a slightly less transparent background for open inquiries */
 }
 
 .inquiry-item.closed {
@@ -174,14 +183,12 @@ h1 {
   background-color: #2c3e50; /* Darkens the background color on hover */
 }
 
-
 .filter-buttons {
   display: flex; /* Sets up a flexbox layout for the filter buttons */
   justify-content: center; /* Centers the buttons horizontally */
   margin-bottom: 20px; /* Adds margin below the buttons */
   gap: 15px; /* Adds space between the buttons */
 }
-
 
 .filter-buttons button {
   padding: 10px 20px; /* Adds padding inside the button */
@@ -196,7 +203,6 @@ h1 {
 .filter-buttons button:hover {
   background-color: #2c3e50; /* Darkens the background color on hover */
 }
-
 
 .error {
   color: red; /* Sets the text color to red */

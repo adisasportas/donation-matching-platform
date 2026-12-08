@@ -6,7 +6,9 @@
   display: flex; /* Use flexbox to align content to the right */
   justify-content: flex-end; /* Aligns content to the right */
   background: url('../../images/AboutMePic.jpg') no-repeat center center; /* Sets a background image centered both vertically and horizontally without repeating */
-  height: calc(100vh - 70px); /* The height is the full viewport height minus 70px, likely accounting for a header */
+  height: calc(
+    100vh - 70px
+  ); /* The height is the full viewport height minus 70px, likely accounting for a header */
   overflow: hidden; /* Hides any content that overflows the container */
   background-size: 1425px; /* Sets the background image width to 1425px */
   position: relative; /* Positions the container relative to its normal position for absolute positioning of children */
@@ -23,7 +25,9 @@
   flex-direction: column; /* Stacks child elements vertically */
   justify-content: center; /* Centers child elements vertically */
   align-items: center; /* Centers child elements horizontally */
-  height: calc(100vh - 200px); /* The height is the full viewport height minus 200px, likely adjusting for additional elements like the navbar */
+  height: calc(
+    100vh - 200px
+  ); /* The height is the full viewport height minus 200px, likely adjusting for additional elements like the navbar */
   position: relative; /* Positions the content relative to its normal position for absolute positioning of children */
 }
 
@@ -54,7 +58,8 @@
   left: -535px; /* Moves the buttons 535px to the left of their normal position */
 }
 
-.admin-buttons .edit-mode-btn, .admin-buttons .save-btn {
+.admin-buttons .edit-mode-btn,
+.admin-buttons .save-btn {
   padding: 10px 20px; /* Adds padding inside the buttons */
   font-size: 16px; /* Sets the font size of the button text */
   cursor: pointer; /* Changes the cursor to a pointer when hovering over the button */
@@ -81,4 +86,3 @@
 .admin-buttons .save-btn:hover {
   background-color: #324254; /* Changes the background color of the save button when hovered */
 }
-
