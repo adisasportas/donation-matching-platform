@@ -24,7 +24,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <UserProvider>
       {' '}
       {/* Wrapping the entire app with UserProvider to manage user-related data */}
-      <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         {' '}
         {/* Wrapping the app in BrowserRouter to handle routing */}
         <Navbar /> {/* Navbar is placed outside Routes so it appears on every page */}
