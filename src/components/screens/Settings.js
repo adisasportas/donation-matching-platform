@@ -267,7 +267,7 @@ function Settings() {
 
         alert('Account deleted successfully!');
         auth.signOut();
-        window.location.href = '/'; // Show a success alert, sign out the user, and redirect to the homepage.
+        window.location.href = `${process.env.PUBLIC_URL}/`; // Show a success alert, sign out the user, and redirect to the homepage.
       } catch (error) {
         console.error('Error deleting account:', error);
         alert('Failed to delete account. Please try again.'); // Show an error alert if the deletion fails.
