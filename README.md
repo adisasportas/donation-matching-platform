@@ -37,16 +37,16 @@ src/
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-The app opens at http://localhost:3000.
+Requires Node.js 20.19 or newer. The app opens at http://localhost:5173/donation-matching-platform/.
 
 ## Scripts
 
 | Command         | What it does                 |
 | --------------- | ---------------------------- |
-| `npm start`     | Run in development mode      |
+| `npm run dev`   | Run in development mode      |
 | `npm test`      | Run the tests                |
 | `npm run build` | Production build in `build/` |
 
