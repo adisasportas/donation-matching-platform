@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "../firebase/FireStore";
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../firebase/FireStore';
 
 const AuthContext = createContext(null); // Creating a context for authentication
 
@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
   // State to keep track of the current user
   const [currentUser, setCurrentUser] = useState(() => {
     // Retrieve the current user from localStorage if available
-    const savedUser = localStorage.getItem("currentUser");
+    const savedUser = localStorage.getItem('currentUser');
     return savedUser ? JSON.parse(savedUser) : null; // Initialize state with the saved user or null
   });
 
@@ -23,17 +23,17 @@ export const AuthProvider = ({ children }) => {
         user.accessToken = token; // Update the user object with the new token
 
         // Check if the user in localStorage is different from the current user
-        const storedUser = JSON.parse(localStorage.getItem("currentUser"));
+        const storedUser = JSON.parse(localStorage.getItem('currentUser'));
         if (!storedUser || storedUser.accessToken !== token) {
           // If different, update localStorage with the new user data
-          localStorage.setItem("currentUser", JSON.stringify(user));
+          localStorage.setItem('currentUser', JSON.stringify(user));
         }
 
         setCurrentUser(user); // Update the currentUser state with the user object
       } else {
         // If no user is logged in, clear the state and localStorage
         setCurrentUser(null);
-        localStorage.removeItem("currentUser");
+        localStorage.removeItem('currentUser');
       }
     });
 
@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }) => {
       })
       .catch((error) => {
         // Handle any errors that occur during sign out
-        console.error("Error during sign out:", error);
+        console.error('Error during sign out:', error);
       });
   };
 

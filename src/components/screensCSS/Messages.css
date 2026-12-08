@@ -37,7 +37,9 @@
   border: none; /* Removes the default border */
   border-radius: 5px; /* Rounds the corners of the button */
   cursor: pointer; /* Changes the cursor to a pointer on hover */
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Adds smooth transitions for hover effects */
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease; /* Adds smooth transitions for hover effects */
   position: fixed; /* Fixes the button's position on the screen */
   top: 120px; /* Positions the button 120px from the top */
   left: 20px; /* Positions the button 20px from the left */
@@ -90,7 +92,9 @@
   border: none; /* Removes the default border */
   border-radius: 5px; /* Rounds the corners of the button */
   cursor: pointer; /* Changes the cursor to a pointer on hover */
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Adds smooth transitions for hover effects */
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease; /* Adds smooth transitions for hover effects */
 }
 
 .btn:hover {
@@ -147,7 +151,9 @@
   border: none; /* Removes the default border */
   border-radius: 5px; /* Rounds the corners of the button */
   cursor: pointer; /* Changes the cursor to a pointer on hover */
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Adds smooth transitions for hover effects */
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease; /* Adds smooth transitions for hover effects */
 }
 
 .btn-close:hover {
@@ -204,20 +210,20 @@
   transition: background-color 0.3s; /* Adds a transition effect for background color changes */
 }
 
-.form-container button[type="submit"] {
+.form-container button[type='submit'] {
   background-color: #4caf50; /* Green background for submit buttons */
   color: white; /* Sets the text color to white */
 }
 
-.form-container button[type="submit"]:hover {
+.form-container button[type='submit']:hover {
   background-color: #45a049; /* Darkens the background color on hover */
 }
 
-.form-container button[type="button"] {
+.form-container button[type='button'] {
   background-color: #f44336; /* Red background for cancel buttons */
   color: white; /* Sets the text color to white */
 }
 
-.form-container button[type="button"]:hover {
+.form-container button[type='button']:hover {
   background-color: #e53935; /* Darkens the background color on hover */
 }

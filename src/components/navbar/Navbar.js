@@ -1,16 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useUser } from "../../services/contexts/UserContext";
-import "./Navbar.css";
-import icon from "../../images/icon.jpg";
-import { signOutFromLoggedUser } from "../signOut/SignOut";
-import { isAdmin as isAdminUser } from "../../services/admin";
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useUser } from '../../services/contexts/UserContext';
+import './Navbar.css';
+import icon from '../../images/icon.jpg';
+import { signOutFromLoggedUser } from '../signOut/SignOut';
+import { isAdmin as isAdminUser } from '../../services/admin';
 
 // The Navbar component handles the navigation bar and its functionalities.
 export default function Navbar() {
-  const [currentTime, setCurrentTime] = useState(
-    new Date().toLocaleTimeString()
-  ); // State to store the current time, initialized to the current time.
+  const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString()); // State to store the current time, initialized to the current time.
   const [isMenuOpen, setIsMenuOpen] = useState(false); // State to track whether the hamburger menu is open or closed.
   const { user, setUser } = useUser(); // Accesses the user context to get the current user and a function to set the user.
   const [isAdmin, setIsAdmin] = useState(false); // State to track if the current user is an admin.
@@ -33,7 +31,7 @@ export default function Navbar() {
   // Function to toggle the hamburger menu open or closed.
   const handleToggleMenu = () => {
     setIsMenuOpen(!isMenuOpen); // Toggles the state between true and false.
-    console.log("Menu state after click:", !isMenuOpen); // Logs the new state of the menu.
+    console.log('Menu state after click:', !isMenuOpen); // Logs the new state of the menu.
   };
 
   // Function to handle user logout.
@@ -41,7 +39,7 @@ export default function Navbar() {
     setIsAdmin(false); // Resets the admin state to false.
     setUser(null); // Clears the user information in the context.
     signOutFromLoggedUser(); // Calls the full logout function.
-    navigate("/"); // Navigates back to the home page after logout.
+    navigate('/'); // Navigates back to the home page after logout.
   };
 
   return (
@@ -50,11 +48,7 @@ export default function Navbar() {
         {/* Logo and current time display */}
         <div className="logo-and-time">
           <Link to="/">
-            <img
-              src={icon}
-              alt="logoProject"
-              style={{ width: "100px", height: "auto" }}
-            />
+            <img src={icon} alt="logoProject" style={{ width: '100px', height: 'auto' }} />
           </Link>
           <span className="current-time">{currentTime}</span>
         </div>
@@ -96,7 +90,7 @@ export default function Navbar() {
             </li>
             <li>
               <Link to="/Add_Donation" className="nav-link-hamburger">
-                {isAdmin ? "Donation Match" : "Add Donation"}
+                {isAdmin ? 'Donation Match' : 'Add Donation'}
               </Link>
             </li>
             <li>
@@ -126,11 +120,7 @@ export default function Navbar() {
             </li>
             {user ? (
               <li>
-                <Link
-                  to="/"
-                  className="nav-link-hamburger"
-                  onClick={handleLogout}
-                >
+                <Link to="/" className="nav-link-hamburger" onClick={handleLogout}>
                   Logout
                 </Link>
               </li>

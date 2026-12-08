@@ -1,10 +1,10 @@
-import React from "react";
-import "./Footer.css";
+import React from 'react';
+import './Footer.css';
 
 // The Footer component is a functional component that renders the footer of the page.
 const Footer = () => {
   const year = new Date().getFullYear(); // Gets the current year.
-  const name = "Adi Sasportas && Gal katzav"; // Defines the names to be displayed in the footer.
+  const name = 'Adi Sasportas && Gal katzav'; // Defines the names to be displayed in the footer.
 
   return (
     // The footer element is styled with the "footer" class.

@@ -1,24 +1,16 @@
-import React, { useEffect, useState, useCallback } from "react";
-import "../screensCSS/ConnectUs.css";
-import { firebase } from "../../services/firebase/FireStore";
-import {
-  addDoc,
-  collection,
-  getDocs,
-  query,
-  where,
-  updateDoc,
-  doc,
-} from "firebase/firestore";
-import { useAuth } from "../../services/contexts/AuthContext";
-import { isAdmin as isAdminUser, ADMIN_UID } from "../../services/admin";
+import React, { useEffect, useState, useCallback } from 'react';
+import '../screensCSS/ConnectUs.css';
+import { firebase } from '../../services/firebase/FireStore';
+import { addDoc, collection, getDocs, query, where, updateDoc, doc } from 'firebase/firestore';
+import { useAuth } from '../../services/contexts/AuthContext';
+import { isAdmin as isAdminUser, ADMIN_UID } from '../../services/admin';
 
 const ConnectUs = () => {
   // State variables to manage form data and component behavior.
-  const [fullName, setFullName] = useState(""); // State to store the user's full name.
-  const [email, setEmail] = useState(""); // State to store the user's email address.
-  const [subject, setSubject] = useState(""); // State to store the subject of the inquiry.
-  const [message, setMessage] = useState(""); // State to store the message content of the inquiry.
+  const [fullName, setFullName] = useState(''); // State to store the user's full name.
+  const [email, setEmail] = useState(''); // State to store the user's email address.
+  const [subject, setSubject] = useState(''); // State to store the subject of the inquiry.
+  const [message, setMessage] = useState(''); // State to store the message content of the inquiry.
   const [inquiries, setInquiries] = useState([]); // State to store all inquiries fetched from Firestore.
   const [filteredInquiries, setFilteredInquiries] = useState([]); // State to store inquiries filtered by status.
   const [selectedInquiry, setSelectedInquiry] = useState(null); // State to track the currently selected inquiry for viewing.
@@ -26,17 +18,17 @@ const ConnectUs = () => {
   const { currentUser } = useAuth(); // Accessing the current authenticated user from the AuthContext.
   const [localCurrentUser, setLocalCurrentUser] = useState(null); // State to store the user data loaded from localStorage.
   const [loading, setLoading] = useState(true); // State to track the loading state while fetching data.
-  const [filter, setFilter] = useState("all"); // State to store the current filter applied to inquiries (all, open, closed).
+  const [filter, setFilter] = useState('all'); // State to store the current filter applied to inquiries (all, open, closed).
   const [errors, setErrors] = useState({}); // State to store validation errors for the form fields.
 
   // useEffect to load the user from localStorage when the component mounts.
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("currentUser")); // Retrieve the currentUser from localStorage.
+    const storedUser = JSON.parse(localStorage.getItem('currentUser')); // Retrieve the currentUser from localStorage.
     if (storedUser) {
       setLocalCurrentUser(storedUser); // Set the loaded user to the localCurrentUser state.
-      console.log("User loaded from localStorage:", storedUser); // Log the loaded user for debugging.
+      console.log('User loaded from localStorage:', storedUser); // Log the loaded user for debugging.
     } else {
-      console.log("No user found in localStorage."); // Log if no user is found in localStorage.
+      console.log('No user found in localStorage.'); // Log if no user is found in localStorage.
     }
     setLoading(false); // Set loading to false once the user is loaded.
   }, []); // Empty dependency array to run this effect only once on component mount.
@@ -54,10 +46,10 @@ const ConnectUs = () => {
 
     const fetchInquiries = async () => {
       const db = firebase; // Initialize Firestore database instance.
-      const inquiriesCollection = collection(db, "inquiries"); // Reference the "inquiries" collection in Firestore.
+      const inquiriesCollection = collection(db, 'inquiries'); // Reference the "inquiries" collection in Firestore.
       const q = query(
         inquiriesCollection,
-        where("adminId", "==", currentUser?.uid || localCurrentUser?.uid) // Add condition to query inquiries assigned to the current admin.
+        where('adminId', '==', currentUser?.uid || localCurrentUser?.uid) // Add condition to query inquiries assigned to the current admin.
       );
       const querySnapshot = await getDocs(q); // Execute the query to get matching documents.
       const inquiriesList = querySnapshot.docs.map((doc) => ({
@@ -72,13 +64,13 @@ const ConnectUs = () => {
 
   // useEffect to filter inquiries based on the current filter state.
   useEffect(() => {
-    if (filter === "open") {
+    if (filter === 'open') {
       setFilteredInquiries(
-        inquiries.filter((inquiry) => inquiry.status === "open") // Filter inquiries for those with status "open".
+        inquiries.filter((inquiry) => inquiry.status === 'open') // Filter inquiries for those with status "open".
       );
-    } else if (filter === "closed") {
+    } else if (filter === 'closed') {
       setFilteredInquiries(
-        inquiries.filter((inquiry) => inquiry.status === "closed") // Filter inquiries for those with status "closed".
+        inquiries.filter((inquiry) => inquiry.status === 'closed') // Filter inquiries for those with status "closed".
       );
     } else {
       setFilteredInquiries(inquiries); // Set filteredInquiries to all inquiries if the filter is "all".
@@ -93,10 +85,10 @@ const ConnectUs = () => {
   // useCallback to memoize the handleInputChange function and avoid unnecessary re-renders.
   const handleInputChange = useCallback((e) => {
     const { name, value } = e.target; // Destructure the name and value from the event target.
-    if (name === "fullName") setFullName(value); // Update fullName state if the name matches.
-    if (name === "email") setEmail(value); // Update email state if the name matches.
-    if (name === "subject") setSubject(value); // Update subject state if the name matches.
-    if (name === "message") setMessage(value); // Update message state if the name matches.
+    if (name === 'fullName') setFullName(value); // Update fullName state if the name matches.
+    if (name === 'email') setEmail(value); // Update email state if the name matches.
+    if (name === 'subject') setSubject(value); // Update subject state if the name matches.
+    if (name === 'message') setMessage(value); // Update message state if the name matches.
   }, []); // Empty dependency array to ensure this function is only created once.
 
   // Function to handle form submission for sending an inquiry.
@@ -108,11 +100,11 @@ const ConnectUs = () => {
     try {
       const user = currentUser || localCurrentUser; // Use the currentUser or fallback to localCurrentUser.
       if (!user || !user.uid) {
-        throw new Error("User not authenticated. Cannot submit inquiry."); // Throw an error if the user is not authenticated.
+        throw new Error('User not authenticated. Cannot submit inquiry.'); // Throw an error if the user is not authenticated.
       }
 
       const db = firebase; // Initialize Firestore database instance.
-      const inquiriesCollection = collection(db, "inquiries"); // Reference the "inquiries" collection in Firestore.
+      const inquiriesCollection = collection(db, 'inquiries'); // Reference the "inquiries" collection in Firestore.
       const adminUser = ADMIN_UID; // The admin user's UID, from services/admin.js
 
       await addDoc(inquiriesCollection, {
@@ -123,17 +115,17 @@ const ConnectUs = () => {
         email: email, // Set the email address.
         subject: subject, // Set the subject of the inquiry.
         message: message, // Set the message content.
-        status: "open", // Set the initial status to "open".
+        status: 'open', // Set the initial status to "open".
       });
 
-      alert("Message sent successfully!"); // Show a success alert to the user.
-      setFullName(""); // Clear the fullName state.
-      setEmail(""); // Clear the email state.
-      setSubject(""); // Clear the subject state.
-      setMessage(""); // Clear the message state.
+      alert('Message sent successfully!'); // Show a success alert to the user.
+      setFullName(''); // Clear the fullName state.
+      setEmail(''); // Clear the email state.
+      setSubject(''); // Clear the subject state.
+      setMessage(''); // Clear the message state.
     } catch (error) {
-      console.error("Error sending message: ", error); // Log any errors that occur during inquiry submission.
-      alert("Failed to send message. Please try again."); // Show an error alert to the user.
+      console.error('Error sending message: ', error); // Log any errors that occur during inquiry submission.
+      alert('Failed to send message. Please try again.'); // Show an error alert to the user.
     }
   };
 
@@ -145,7 +137,7 @@ const ConnectUs = () => {
   // Function to handle updating the status of an inquiry.
   const handleUpdateStatus = async (inquiryId, newStatus) => {
     const db = firebase; // Initialize Firestore database instance.
-    const inquiryDoc = doc(db, "inquiries", inquiryId); // Reference the specific inquiry document.
+    const inquiryDoc = doc(db, 'inquiries', inquiryId); // Reference the specific inquiry document.
     await updateDoc(inquiryDoc, { status: newStatus }); // Update the status of the inquiry document.
     setInquiries((prevInquiries) =>
       prevInquiries.map(
@@ -169,27 +161,25 @@ const ConnectUs = () => {
     const newErrors = {}; // Initialize an object to store validation errors.
 
     // Validate full name
-    const nameParts = fullName.trim().split(" "); // Split the full name into parts.
+    const nameParts = fullName.trim().split(' '); // Split the full name into parts.
     if (nameParts.length < 2 || nameParts.some((part) => part.length < 2)) {
       newErrors.fullName =
-        "Full name must contain at least two words with at least two letters each."; // Add an error if the full name is invalid.
+        'Full name must contain at least two words with at least two letters each.'; // Add an error if the full name is invalid.
     }
 
     // Validate email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Regular expression to validate email format.
     if (!emailRegex.test(email)) {
-      newErrors.email = "Please enter a valid email address."; // Add an error if the email is invalid.
+      newErrors.email = 'Please enter a valid email address.'; // Add an error if the email is invalid.
     }
 
     // Validate subject and message
     const wordRegex = /\b\w{2,}\b/; // Regular expression to match words with at least two letters.
     if (!wordRegex.test(subject)) {
-      newErrors.subject =
-        "Subject must contain at least one word with at least two letters."; // Add an error if the subject is invalid.
+      newErrors.subject = 'Subject must contain at least one word with at least two letters.'; // Add an error if the subject is invalid.
     }
     if (!wordRegex.test(message)) {
-      newErrors.message =
-        "Message must contain at least one word with at least two letters."; // Add an error if the message is invalid.
+      newErrors.message = 'Message must contain at least one word with at least two letters.'; // Add an error if the message is invalid.
     }
 
     setErrors(newErrors); // Update the errors state with the validation errors.
@@ -202,15 +192,9 @@ const ConnectUs = () => {
         <>
           <h1>User Inquiries</h1>
           <div className="filter-buttons">
-            <button onClick={() => handleFilterChange("all")}>
-              All Inquiries
-            </button>
-            <button onClick={() => handleFilterChange("open")}>
-              Open Inquiries
-            </button>
-            <button onClick={() => handleFilterChange("closed")}>
-              Closed Inquiries
-            </button>
+            <button onClick={() => handleFilterChange('all')}>All Inquiries</button>
+            <button onClick={() => handleFilterChange('open')}>Open Inquiries</button>
+            <button onClick={() => handleFilterChange('closed')}>Closed Inquiries</button>
           </div>
           <div className="inquiries-container">
             <div className="inquiries-list-wrapper">
@@ -218,9 +202,7 @@ const ConnectUs = () => {
                 {filteredInquiries.map((inquiry) => (
                   <li
                     key={inquiry.id}
-                    className={`inquiry-item ${
-                      inquiry.status === "open" ? "open" : "closed"
-                    }`}
+                    className={`inquiry-item ${inquiry.status === 'open' ? 'open' : 'closed'}`}
                     onClick={() => toggleModal(inquiry)}
                   >
                     <h3>{inquiry.subject}</h3>
@@ -244,11 +226,11 @@ const ConnectUs = () => {
                         e.stopPropagation();
                         handleUpdateStatus(
                           inquiry.id,
-                          inquiry.status === "open" ? "closed" : "open"
+                          inquiry.status === 'open' ? 'closed' : 'open'
                         );
                       }}
                     >
-                      {inquiry.status === "open" ? "Mark as Closed" : "Reopen"}
+                      {inquiry.status === 'open' ? 'Mark as Closed' : 'Reopen'}
                     </button>
                   </li>
                 ))}
@@ -256,10 +238,7 @@ const ConnectUs = () => {
             </div>
             {selectedInquiry && (
               <div className="modal-overlay" onClick={() => toggleModal(null)}>
-                <div
-                  className="modal-content"
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                   <h2>{selectedInquiry.subject}</h2>
                   <p>
                     <strong>Full Name:</strong> {selectedInquiry.fullName}
@@ -271,10 +250,7 @@ const ConnectUs = () => {
                   <p>
                     <strong>Status:</strong> {selectedInquiry.status}
                   </p>
-                  <button
-                    className="btn btn-close"
-                    onClick={() => toggleModal(null)}
-                  ></button>
+                  <button className="btn btn-close" onClick={() => toggleModal(null)}></button>
                 </div>
               </div>
             )}
@@ -295,9 +271,7 @@ const ConnectUs = () => {
                     onChange={handleInputChange}
                     placeholder="John Doe"
                   />
-                  {errors.fullName && (
-                    <p className="error">{errors.fullName}</p>
-                  )}
+                  {errors.fullName && <p className="error">{errors.fullName}</p>}
                 </label>
                 <label>
                   Email Address:

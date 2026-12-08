@@ -1,13 +1,7 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useRef,
-} from "react";
-import { useAuth } from "./AuthContext";
-import { collection, query, where, getDocs } from "firebase/firestore";
-import { firebase } from "../../services/firebase/FireStore"; // Adjust the path to your Firestore file
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { useAuth } from './AuthContext';
+import { collection, query, where, getDocs } from 'firebase/firestore';
+import { firebase } from '../../services/firebase/FireStore'; // Adjust the path to your Firestore file
 
 const UserContext = createContext(null); // Creating a context to manage user data
 
@@ -19,7 +13,7 @@ export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
       // Attempt to retrieve the user data from localStorage
-      const localUser = localStorage.getItem("user");
+      const localUser = localStorage.getItem('user');
       return localUser ? JSON.parse(localUser) : currentUser; // Initialize state with the local user data or current user
     } catch (error) {
       console.log(error); // Log any errors that occur during retrieval
@@ -36,10 +30,7 @@ export const UserProvider = ({ children }) => {
       // Only fetch data if currentUser exists and the data hasn't been fetched yet
       if (currentUser && !userFetchedRef.current) {
         // Query Firestore for the user document matching the current user's email
-        const q = query(
-          collection(firebase, "users"),
-          where("email", "==", currentUser.email)
-        );
+        const q = query(collection(firebase, 'users'), where('email', '==', currentUser.email));
         const querySnapshot = await getDocs(q);
 
         // If a user document is found, update the user state and localStorage
@@ -47,7 +38,7 @@ export const UserProvider = ({ children }) => {
           const userDoc = querySnapshot.docs[0]; // Assuming the first document is the correct one
           const userData = { docId: userDoc.id, ...userDoc.data() }; // Combine the document ID with the data
           setUser(userData); // Update the user state with the fetched data
-          localStorage.setItem("user", JSON.stringify(userData)); // Save the user data to localStorage
+          localStorage.setItem('user', JSON.stringify(userData)); // Save the user data to localStorage
         }
       }
     };
@@ -59,9 +50,9 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     try {
       if (user) {
-        localStorage.setItem("user", JSON.stringify(user)); // Save the updated user data to localStorage
+        localStorage.setItem('user', JSON.stringify(user)); // Save the updated user data to localStorage
       } else {
-        localStorage.removeItem("user"); // Remove the user data from localStorage if user is null
+        localStorage.removeItem('user'); // Remove the user data from localStorage if user is null
       }
     } catch (error) {
       console.log(error); // Log any errors that occur during this process
@@ -71,8 +62,7 @@ export const UserProvider = ({ children }) => {
   return (
     // Provide the user state and setUser function to any components that need it
     <UserContext.Provider value={{ user, setUser }}>
-      {children}{" "}
-      {/* Render the children components within the context provider */}
+      {children} {/* Render the children components within the context provider */}
     </UserContext.Provider>
   );
 };

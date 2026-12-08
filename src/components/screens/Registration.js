@@ -1,19 +1,12 @@
-import React from "react";
-import "../screensCSS/Registertion.css";
-import { firebase, auth } from "../../services/firebase/FireStore";
-import {
-  getDocs,
-  collection,
-  setDoc,
-  doc,
-  query,
-  where,
-} from "firebase/firestore";
-import { createUserWithEmailAndPassword, deleteUser } from "firebase/auth";
-import { useForm } from "react-hook-form";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useNavigate } from "react-router-dom";
+import React from 'react';
+import '../screensCSS/Registration.css';
+import { firebase, auth } from '../../services/firebase/FireStore';
+import { getDocs, collection, setDoc, doc, query, where } from 'firebase/firestore';
+import { createUserWithEmailAndPassword, deleteUser } from 'firebase/auth';
+import { useForm } from 'react-hook-form';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
 
 const Registration = () => {
   // Destructure methods from useForm for handling form state, validation, and submission.
@@ -25,14 +18,11 @@ const Registration = () => {
     reset, // Method to reset the form.
   } = useForm();
   const navigate = useNavigate(); // Initialize useNavigate to redirect users after form submission.
-  const usersCollectionReference = collection(firebase, "users"); // Reference the "users" collection in Firestore.
+  const usersCollectionReference = collection(firebase, 'users'); // Reference the "users" collection in Firestore.
 
   // Function to check if the username is already taken.
   const isUserNameTaken = async (userName) => {
-    const userNameQuery = query(
-      usersCollectionReference,
-      where("userName", "==", userName)
-    );
+    const userNameQuery = query(usersCollectionReference, where('userName', '==', userName));
     const userNameSnapshot = await getDocs(userNameQuery);
     return !userNameSnapshot.empty;
   };
@@ -53,9 +43,8 @@ const Registration = () => {
       if (await isUserNameTaken(formData.userName)) {
         // Undo the new Auth account so the email can be used again.
         await deleteUser(firebaseUser);
-        toast.error("This username is already taken. Please choose another.");
+        toast.error('This username is already taken. Please choose another.');
       } else {
-
         // Passwords are handled only by Firebase Authentication and are never
         // stored in Firestore, so they are left out of the profile document.
         const { password, confirmPassword, ...profile } = formData;
@@ -68,20 +57,20 @@ const Registration = () => {
         await setDoc(doc(usersCollectionReference, firebaseUser.uid), newUser);
 
         // Display a success notification.
-        toast.success("New user created successfully!");
+        toast.success('New user created successfully!');
         reset(); // Reset the form fields.
 
         // Redirect the user to the home page after a 2-second delay.
         setTimeout(() => {
-          navigate("/");
+          navigate('/');
         }, 2000);
       }
     } catch (e) {
-      console.error("Error adding document:", e); // Log any errors that occur.
-      if (e.code === "auth/email-already-in-use") {
-        toast.error("A user with this email already exists.");
+      console.error('Error adding document:', e); // Log any errors that occur.
+      if (e.code === 'auth/email-already-in-use') {
+        toast.error('A user with this email already exists.');
       } else {
-        toast.error("An error occurred while creating the user."); // Display an error notification.
+        toast.error('An error occurred while creating the user.'); // Display an error notification.
       }
     }
   };
@@ -97,10 +86,10 @@ const Registration = () => {
               {/* Input field for the full name */}
               <div className="input-group">
                 <input
-                  {...register("fullName", {
+                  {...register('fullName', {
                     required: true,
                     validate: (value) => {
-                      const nameParts = value.trim().split(" ");
+                      const nameParts = value.trim().split(' ');
                       return (
                         nameParts.length >= 2 && // Full name must contain at least two words.
                         nameParts.every((part) => part.length >= 2) // Each word must be at least two letters.
@@ -112,8 +101,7 @@ const Registration = () => {
                 />
                 {errors.fullName && (
                   <div className="error-message">
-                    * Full name must contain at least two words with at least
-                    two letters each.
+                    * Full name must contain at least two words with at least two letters each.
                   </div> // Display an error message if validation fails.
                 )}
               </div>
@@ -121,21 +109,19 @@ const Registration = () => {
               {/* Input field for the username */}
               <div className="input-group">
                 <input
-                  {...register("userName", { required: true, minLength: 2 })}
+                  {...register('userName', { required: true, minLength: 2 })}
                   type="text"
                   placeholder="User Name"
                 />
                 {errors.userName && (
-                  <div className="error-message">
-                    * Enter valid user name (min 2 chars)
-                  </div> // Display an error message if validation fails.
+                  <div className="error-message">* Enter valid user name (min 2 chars)</div> // Display an error message if validation fails.
                 )}
               </div>
 
               {/* Input field for the phone number */}
               <div className="input-group">
                 <input
-                  {...register("phone", {
+                  {...register('phone', {
                     required: true, // Phone number is required.
                     validate: (value) => value.length === 10, // Phone number must be exactly 10 digits.
                   })}
@@ -143,16 +129,14 @@ const Registration = () => {
                   placeholder="Phone Number"
                 />
                 {errors.phone && (
-                  <div className="error-message">
-                    * Phone number must be exactly 10 digits.
-                  </div> // Display an error message if validation fails.
+                  <div className="error-message">* Phone number must be exactly 10 digits.</div> // Display an error message if validation fails.
                 )}
               </div>
 
               {/* Input field for the email address */}
               <div className="input-group">
                 <input
-                  {...register("email", {
+                  {...register('email', {
                     required: true,
                     pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, // Email must follow a valid pattern.
                   })}
@@ -168,11 +152,10 @@ const Registration = () => {
               {/* Input field for the password */}
               <div className="input-group">
                 <input
-                  {...register("password", {
+                  {...register('password', {
                     required: true, // Password is required.
                     minLength: 8, // Password must be at least 8 characters long.
-                    pattern:
-                      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
                     // Password must contain upper and lower case letters, a number, and a special character.
                   })}
                   type="password"
@@ -180,8 +163,8 @@ const Registration = () => {
                 />
                 {errors.password && (
                   <div className="error-message">
-                    * Password must be at least 8 characters, include upper and
-                    lower case letters, a number, and a special character.
+                    * Password must be at least 8 characters, include upper and lower case letters,
+                    a number, and a special character.
                   </div> // Display an error message if validation fails.
                 )}
               </div>
@@ -189,9 +172,9 @@ const Registration = () => {
               {/* Input field for confirming the password */}
               <div className="input-group">
                 <input
-                  {...register("confirmPassword", {
+                  {...register('confirmPassword', {
                     required: true, // Confirm password is required.
-                    validate: (value) => value === getValues("password"), // Passwords must match.
+                    validate: (value) => value === getValues('password'), // Passwords must match.
                   })}
                   type="password"
                   placeholder="Confirm Password"
@@ -205,7 +188,7 @@ const Registration = () => {
               <div className="district-group">
                 <label>
                   <input
-                    {...register("district", { required: true })} // District is required.
+                    {...register('district', { required: true })} // District is required.
                     type="radio"
                     value="Center District"
                   />
@@ -213,7 +196,7 @@ const Registration = () => {
                 </label>
                 <label>
                   <input
-                    {...register("district", { required: true })}
+                    {...register('district', { required: true })}
                     type="radio"
                     value="North District"
                   />
@@ -221,7 +204,7 @@ const Registration = () => {
                 </label>
                 <label>
                   <input
-                    {...register("district", { required: true })}
+                    {...register('district', { required: true })}
                     type="radio"
                     value="South District"
                   />
@@ -229,7 +212,7 @@ const Registration = () => {
                 </label>
                 <label>
                   <input
-                    {...register("district", { required: true })}
+                    {...register('district', { required: true })}
                     type="radio"
                     value="Jerusalem District"
                   />
@@ -237,23 +220,21 @@ const Registration = () => {
                 </label>
                 <label>
                   <input
-                    {...register("district", { required: true })}
+                    {...register('district', { required: true })}
                     type="radio"
                     value="Eilat District"
                   />
                   Eilat District
                 </label>
                 {errors.district && (
-                  <div className="error-message">
-                    * Please select a district
-                  </div> // Display an error message if validation fails.
+                  <div className="error-message">* Please select a district</div> // Display an error message if validation fails.
                 )}
               </div>
             </div>
           </div>
           <button type="submit" className="save-button">
             ADD NEW USER
-          </button>{" "}
+          </button>{' '}
           {/* Submit button to add the new user */}
         </form>
       </div>

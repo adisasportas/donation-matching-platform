@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { firebase } from "../../services/firebase/FireStore";
+import React, { useEffect, useState } from 'react';
+import { firebase } from '../../services/firebase/FireStore';
 import {
   getDocs,
   updateDoc,
@@ -9,27 +9,24 @@ import {
   collection,
   where,
   addDoc,
-} from "firebase/firestore";
-import "../screensCSS/Messages.css";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useAuth } from "../../services/contexts/AuthContext";
-import { isAdmin as isAdminUser } from "../../services/admin";
+} from 'firebase/firestore';
+import '../screensCSS/Messages.css';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useAuth } from '../../services/contexts/AuthContext';
+import { isAdmin as isAdminUser } from '../../services/admin';
 
 const fetchMessages = async (user, setMessages, setUnreadCount) => {
   // Function to fetch messages for the current user.
   if (!user || !user.uid) {
-    console.log("No currentUser or localCurrentUser.uid, returning"); // Log if no user is found.
+    console.log('No currentUser or localCurrentUser.uid, returning'); // Log if no user is found.
     return;
   }
 
-  console.log("Fetching messages for user:", user); // Log the user for debugging.
+  console.log('Fetching messages for user:', user); // Log the user for debugging.
 
   // Create a Firestore query to get messages where the receiverId matches the user's UID.
-  const q = query(
-    collection(firebase, "messages"),
-    where("receiverId", "==", user.uid)
-  );
+  const q = query(collection(firebase, 'messages'), where('receiverId', '==', user.uid));
 
   // Listen for real-time updates on the user's messages.
   const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -37,12 +34,12 @@ const fetchMessages = async (user, setMessages, setUnreadCount) => {
       id: doc.id, // Include the document ID.
       ...doc.data(), // Spread the document data.
     }));
-    console.log("Fetched messages from Firestore:", userMessages); // Log the fetched messages.
+    console.log('Fetched messages from Firestore:', userMessages); // Log the fetched messages.
     setMessages(userMessages); // Update the messages state with the fetched messages.
     setUnreadCount(userMessages.filter((message) => !message.read).length); // Update the unread count.
 
     // Update local storage with the latest messages.
-    localStorage.setItem("messages", JSON.stringify(userMessages));
+    localStorage.setItem('messages', JSON.stringify(userMessages));
   });
 
   // Return the unsubscribe function to be used for cleanup
@@ -57,9 +54,9 @@ const Messages = () => {
   const [showSendMessageForm, setShowSendMessageForm] = useState(false); // State to toggle the visibility of the send message form.
   const [users, setUsers] = useState([]); // State to store the list of users.
   const [newMessage, setNewMessage] = useState({
-    to: "", // Recipient ID.
-    subject: "", // Message subject.
-    message: "", // Message content.
+    to: '', // Recipient ID.
+    subject: '', // Message subject.
+    message: '', // Message content.
   });
   const [isAdmin, setIsAdmin] = useState(false); // State to track if the current user is an admin.
   const { currentUser } = useAuth(); // Accessing the current authenticated user from the AuthContext.
@@ -67,7 +64,7 @@ const Messages = () => {
 
   // useEffect to load the user from localStorage when the component mounts.
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("currentUser")); // Retrieve the currentUser from localStorage.
+    const storedUser = JSON.parse(localStorage.getItem('currentUser')); // Retrieve the currentUser from localStorage.
     if (storedUser) {
       setLocalCurrentUser(storedUser); // Set the loaded user to the localCurrentUser state.
     }
@@ -92,7 +89,7 @@ const Messages = () => {
   // useEffect to fetch all users from Firestore.
   useEffect(() => {
     const fetchUsers = async () => {
-      const querySnapshot = await getDocs(collection(firebase, "users")); // Execute the query to get all users.
+      const querySnapshot = await getDocs(collection(firebase, 'users')); // Execute the query to get all users.
       const usersList = querySnapshot.docs.map((doc) => ({
         id: doc.id, // Include the document ID.
         ...doc.data(), // Spread the document data.
@@ -107,88 +104,80 @@ const Messages = () => {
 
   // Function to mark a message as read.
   const markAsRead = async (messageId) => {
-    console.log("markAsRead called with ID:", messageId); // Log the message ID for debugging.
+    console.log('markAsRead called with ID:', messageId); // Log the message ID for debugging.
     try {
-      const messagesCollection = collection(firebase, "messages"); // Reference the "messages" collection in Firestore.
+      const messagesCollection = collection(firebase, 'messages'); // Reference the "messages" collection in Firestore.
       const q = query(
         messagesCollection,
-        where("id", "==", messageId),
+        where('id', '==', messageId),
         // The security rules only allow reading your own messages.
-        where("receiverId", "==", (currentUser || localCurrentUser)?.uid)
+        where('receiverId', '==', (currentUser || localCurrentUser)?.uid)
       ); // Query for the specific message by ID.
       const querySnapshot = await getDocs(q); // Execute the query to get the message document.
 
       if (!querySnapshot.empty) {
         const messageDoc = querySnapshot.docs[0]; // Get the first document from the query results.
-        await updateDoc(doc(firebase, "messages", messageDoc.id), {
+        await updateDoc(doc(firebase, 'messages', messageDoc.id), {
           read: true, // Update the read status to true.
         });
 
         // Update the messages state to mark the message as read.
         setMessages((prevMessages) =>
-          prevMessages.map((msg) =>
-            msg.id === messageId ? { ...msg, read: true } : msg
-          )
+          prevMessages.map((msg) => (msg.id === messageId ? { ...msg, read: true } : msg))
         );
 
         // Update the unread count after marking the message as read.
         setUnreadCount(
-          messages.filter(
-            (message) => !message.read && message.id !== messageId
-          ).length
+          messages.filter((message) => !message.read && message.id !== messageId).length
         );
       } else {
-        console.error("No matching document found for ID:", messageId); // Log if no matching document is found.
+        console.error('No matching document found for ID:', messageId); // Log if no matching document is found.
       }
     } catch (error) {
-      console.error("Error marking message as read:", error); // Log any errors that occur during the update.
+      console.error('Error marking message as read:', error); // Log any errors that occur during the update.
     }
   };
 
   // Function to mark a message as unread.
   const markAsUnread = async (messageId) => {
-    console.log("markAsUnread called with ID:", messageId); // Log the message ID for debugging.
+    console.log('markAsUnread called with ID:', messageId); // Log the message ID for debugging.
     try {
       // מציאת ההודעה המתאימה עם ה-ID
-      const messagesCollection = collection(firebase, "messages"); // Reference the "messages" collection in Firestore.
+      const messagesCollection = collection(firebase, 'messages'); // Reference the "messages" collection in Firestore.
       const q = query(
         messagesCollection,
-        where("id", "==", messageId),
+        where('id', '==', messageId),
         // The security rules only allow reading your own messages.
-        where("receiverId", "==", (currentUser || localCurrentUser)?.uid)
+        where('receiverId', '==', (currentUser || localCurrentUser)?.uid)
       ); // Query for the specific message by ID.
       const querySnapshot = await getDocs(q); // Execute the query to get the message document.
 
       if (!querySnapshot.empty) {
         const messageDoc = querySnapshot.docs[0]; // Get the first document from the query results.
-        await updateDoc(doc(firebase, "messages", messageDoc.id), {
+        await updateDoc(doc(firebase, 'messages', messageDoc.id), {
           read: false, // Update the read status to false.
         });
 
         // Update the messages state to mark the message as unread.
         setMessages((prevMessages) =>
-          prevMessages.map((msg) =>
-            msg.id === messageId ? { ...msg, read: false } : msg
-          )
+          prevMessages.map((msg) => (msg.id === messageId ? { ...msg, read: false } : msg))
         );
 
         // Update the unread count after marking the message as unread.
         setUnreadCount(
-          messages.filter(
-            (message) => !message.read || message.id === messageId
-          ).length
+          messages.filter((message) => !message.read || message.id === messageId).length
         );
       } else {
-        console.error("No matching document found for ID:", messageId); // Log if no matching document is found.
+        console.error('No matching document found for ID:', messageId); // Log if no matching document is found.
       }
     } catch (error) {
-      console.error("Error marking message as unread:", error); // Log any errors that occur during the update.
+      console.error('Error marking message as unread:', error); // Log any errors that occur during the update.
     }
   };
 
   // Function to toggle the visibility of the message modal.
   const toggleModal = (message) => {
-    console.log("toggleModal called with message:", message); // Log the message for debugging.
+    console.log('toggleModal called with message:', message); // Log the message for debugging.
     if (message && !message.read) {
       markAsRead(message.id); // Mark the message as read when it is opened.
     }
@@ -209,17 +198,17 @@ const Messages = () => {
     e.preventDefault(); // Prevent the default form submission behavior.
     const receiver = users.find((u) => u.id === newMessage.to); // Find the receiver by ID.
     if (!receiver) {
-      toast.error("User not found!"); // Show an error if the receiver is not found.
+      toast.error('User not found!'); // Show an error if the receiver is not found.
       return;
     }
     const user = currentUser || localCurrentUser; // Use the currentUser or fallback to localCurrentUser.
 
     if (!user || !user.uid) {
-      toast.error("Current user not authenticated!"); // Show an error if the user is not authenticated.
+      toast.error('Current user not authenticated!'); // Show an error if the user is not authenticated.
       return;
     }
     try {
-      await addDoc(collection(firebase, "messages"), {
+      await addDoc(collection(firebase, 'messages'), {
         subject: newMessage.subject, // Set the message subject.
         message: newMessage.message, // Set the message content.
         receiverId: newMessage.to, // Set the receiver's ID.
@@ -227,17 +216,17 @@ const Messages = () => {
         read: false, // Mark the message as unread.
         id: Date.now(), // Generate a unique ID for the message.
       });
-      toast.success("Message sent successfully!"); // Show a success toast notification.
+      toast.success('Message sent successfully!'); // Show a success toast notification.
       setShowSendMessageForm(false); // Hide the send message form.
       setNewMessage({
-        to: "", // Reset the recipient ID.
-        subject: "", // Reset the subject.
-        message: "", // Reset the message content.
+        to: '', // Reset the recipient ID.
+        subject: '', // Reset the subject.
+        message: '', // Reset the message content.
       });
       fetchMessages(user, setMessages, setUnreadCount); // Reload messages after sending a new one.
     } catch (error) {
-      console.error("Error sending message:", error); // Log any errors that occur during message sending.
-      toast.error("Failed to send message."); // Show an error toast notification.
+      console.error('Error sending message:', error); // Log any errors that occur during message sending.
+      toast.error('Failed to send message.'); // Show an error toast notification.
     }
   };
 
@@ -252,10 +241,7 @@ const Messages = () => {
           </div>
         )}
         {isAdmin && (
-          <button
-            className="btn btn-send-message"
-            onClick={() => setShowSendMessageForm(true)}
-          >
+          <button className="btn btn-send-message" onClick={() => setShowSendMessageForm(true)}>
             Send Message
           </button>
         )}
@@ -268,7 +254,7 @@ const Messages = () => {
             .map((message) => (
               <li
                 key={message.id}
-                className={`message-item ${message.read ? "read" : "unread"}`}
+                className={`message-item ${message.read ? 'read' : 'unread'}`}
                 onClick={() => toggleModal(message)}
               >
                 <h3>{message.subject}</h3> {/* Message subject */}
@@ -276,7 +262,7 @@ const Messages = () => {
                   {message.message.length > 50
                     ? `${message.message.slice(0, 50)}...`
                     : message.message}
-                </p>{" "}
+                </p>{' '}
                 {/* Display the first 50 characters of the message */}
                 <button
                   className="btn btn-unread"
@@ -286,7 +272,7 @@ const Messages = () => {
                   }}
                 >
                   Mark as Unread
-                </button>{" "}
+                </button>{' '}
                 {/* Button to mark the message as unread */}
                 <button
                   className="btn btn-view"
@@ -296,7 +282,7 @@ const Messages = () => {
                   }}
                 >
                   View
-                </button>{" "}
+                </button>{' '}
                 {/* Button to view the full message */}
               </li>
             ))}
@@ -305,33 +291,20 @@ const Messages = () => {
       {selectedMessage && (
         <div className="modal-overlay" onClick={() => toggleModal(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <h2>{selectedMessage.subject}</h2>{" "}
-            {/* Modal title displaying the message subject */}
-            <p>{selectedMessage.message}</p>{" "}
-            {/* Modal content displaying the full message */}
-            <button
-              className="btn btn-close"
-              onClick={() => toggleModal(null)}
-            ></button>{" "}
+            <h2>{selectedMessage.subject}</h2> {/* Modal title displaying the message subject */}
+            <p>{selectedMessage.message}</p> {/* Modal content displaying the full message */}
+            <button className="btn btn-close" onClick={() => toggleModal(null)}></button>{' '}
             {/* Button to close the modal */}
           </div>
         </div>
       )}
       {showSendMessageForm && (
-        <div
-          className="form-overlay"
-          onClick={() => setShowSendMessageForm(false)}
-        >
+        <div className="form-overlay" onClick={() => setShowSendMessageForm(false)}>
           <div className="form-container" onClick={(e) => e.stopPropagation()}>
             <form onSubmit={handleSendMessage}>
               <h2>Send Message</h2> {/* Form title */}
               <label htmlFor="to">To:</label>
-              <select
-                name="to"
-                value={newMessage.to}
-                onChange={handleInputChange}
-                required
-              >
+              <select name="to" value={newMessage.to} onChange={handleInputChange} required>
                 <option value="">Select User</option>
                 {users.map((user) => (
                   <option key={user.id} value={user.id}>
@@ -346,7 +319,7 @@ const Messages = () => {
                 value={newMessage.subject}
                 onChange={handleInputChange}
                 required
-              />{" "}
+              />{' '}
               {/* Input field for the message subject */}
               <label htmlFor="message">Message:</label>
               <textarea
@@ -354,16 +327,12 @@ const Messages = () => {
                 value={newMessage.message}
                 onChange={handleInputChange}
                 required
-              ></textarea>{" "}
+              ></textarea>{' '}
               {/* Textarea for the message content */}
-              <button type="submit">Send</button>{" "}
-              {/* Button to send the message */}
-              <button
-                type="button"
-                onClick={() => setShowSendMessageForm(false)}
-              >
+              <button type="submit">Send</button> {/* Button to send the message */}
+              <button type="button" onClick={() => setShowSendMessageForm(false)}>
                 Cancel
-              </button>{" "}
+              </button>{' '}
               {/* Button to cancel sending the message */}
             </form>
           </div>

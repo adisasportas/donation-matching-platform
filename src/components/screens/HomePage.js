@@ -1,6 +1,6 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import "../screensCSS/HomePage.css"; // Make sure the CSS file path is correct
+import React from 'react';
+import { Link } from 'react-router-dom';
+import '../screensCSS/HomePage.css'; // Make sure the CSS file path is correct
 
 const HomePage = () => {
   // Functional component for the HomePage
@@ -16,14 +16,13 @@ const HomePage = () => {
           {/* Section displaying the number of families receiving service */}
           <div className="stat">
             <p>450,000</p> {/* Number of families */}
-            <p>Families receiving service</p>{" "}
-            {/* Description of the statistic */}
+            <p>Families receiving service</p> {/* Description of the statistic */}
           </div>
 
           {/* Call-to-action section encouraging users to donate */}
           <div className="call-to-action">
             <Link to="/Log_In">
-              {" "}
+              {' '}
               {/* Link to the login page for making donations */}
               <button>For immediate donations, please click here.</button>
             </Link>

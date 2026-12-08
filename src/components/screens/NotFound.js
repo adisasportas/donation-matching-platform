@@ -1,6 +1,6 @@
-import React from "react"; // Import React to use JSX and React functionalities.
-import { Link } from "react-router-dom"; // Import Link from react-router-dom for navigation between routes.
-import "../screensCSS/NotFound.css"; // Import the CSS file for styling.
+import React from 'react'; // Import React to use JSX and React functionalities.
+import { Link } from 'react-router-dom'; // Import Link from react-router-dom for navigation between routes.
+import '../screensCSS/NotFound.css'; // Import the CSS file for styling.
 
 export default function NotFound() {
   return (

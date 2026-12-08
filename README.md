@@ -20,8 +20,8 @@ React, React Router 6, React Hook Form, Bootstrap 5, Firebase (Authentication an
 ```
 src/
   components/
-    algorithem/   matching logic (MatchDonations.js)
-    screens/      pages: HomePage, LogIn, Registertion, AddDonation, SearchDonations, Messages, Settings, ...
+    algorithm/    matching logic (MatchDonations.js)
+    screens/      pages: HomePage, LogIn, Registration, AddDonation, SearchDonations, Messages, Settings, ...
     navbar, footer, signOut
   services/
     contexts/     AuthContext, UserContext
@@ -40,10 +40,10 @@ The app opens at http://localhost:3000.
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm start` | Run in development mode |
-| `npm test` | Run the tests |
+| Command         | What it does                 |
+| --------------- | ---------------------------- |
+| `npm start`     | Run in development mode      |
+| `npm test`      | Run the tests                |
 | `npm run build` | Production build in `build/` |
 
 ## Notes

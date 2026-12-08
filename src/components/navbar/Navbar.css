@@ -9,7 +9,8 @@
 }
 
 /* Styling for containers holding the logo and time, and main navbar links */
-.logo-and-time, .navbar-main-links {
+.logo-and-time,
+.navbar-main-links {
   display: flex; /* Uses flexbox to arrange items horizontally */
   align-items: center; /* Vertically centers the items */
 }
@@ -21,7 +22,8 @@
 }
 
 /* Styling for the main navigation menu and link container */
-.nav-menu, .navbar-main-links {
+.nav-menu,
+.navbar-main-links {
   list-style-type: none; /* Removes default list styling (bullets) */
   gap: 10px; /* Adds space between menu items */
   margin: 0; /* Removes default margin */
@@ -29,7 +31,8 @@
 }
 
 /* Styling for navigation links and logout button */
-.nav-link, .logout-button {
+.nav-link,
+.logout-button {
   text-decoration: none; /* Removes the underline from links */
   font-weight: bold; /* Makes the text bold */
   color: white; /* Sets the text color to white */
@@ -42,7 +45,8 @@
 }
 
 /* Hover effect for navigation links and logout button */
-.nav-link:hover, .logout-button:hover {
+.nav-link:hover,
+.logout-button:hover {
   background-color: #bb5d6d; /* Darkens the background color when hovered */
 }
 

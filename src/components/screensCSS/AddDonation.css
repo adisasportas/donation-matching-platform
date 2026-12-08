@@ -17,7 +17,7 @@
   max-width: 1600px; /* Increase the max-width to 1600px or more as needed */
   padding: 20px; /* Adds padding inside the container */
   background: rgba(237, 213, 213, 0.9); /* Semi-transparent pink background */
-  border-radius: 10px;  /* Rounds the corners of the container */
+  border-radius: 10px; /* Rounds the corners of the container */
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Adds a subtle shadow around the container */
   box-sizing: border-box; /* Ensures padding and border are included in the element's total width and height */
   display: flex; /* Sets up a flexbox layout for the container */
@@ -26,7 +26,7 @@
   justify-content: flex-start; /* Aligns content to the top of the container */
   margin-top: 20px; /* Adds space above the container */
   flex-grow: 1; /* Allows the container to take up remaining available space */
-  overflow-y: auto;  /* Enables vertical scrolling if content overflows */
+  overflow-y: auto; /* Enables vertical scrolling if content overflows */
 }
 
 .donation-form {
@@ -174,7 +174,6 @@
   overflow: hidden; /* Hides content that overflows the box */
 }
 
-
 .org-box.expanded {
   transform: scale(1.05); /* Scales the box up by 5% when expanded */
   width: 100%; /* The box takes up the full width of the container */
@@ -217,7 +216,6 @@ footer {
   z-index: 1; /* Ensures the footer is on top of other elements */
 }
 
-
 .action-buttons {
   margin-top: 10px; /* Adds margin to the top of the action buttons */
   display: flex; /* Sets up a flexbox layout for the buttons */
@@ -254,7 +252,6 @@ footer {
   background-color: #e53935; /* Darkens the background color on hover */
 }
 
-
 .match-delete-button-wrapper {
   display: flex; /* Sets up a flexbox layout for the delete button wrapper */
   justify-content: center; /* Centers the button horizontally */
@@ -281,7 +278,6 @@ footer {
   outline: none; /* Removes the default outline on focus */
   box-shadow: 0 0 10px #ff4d4d; /* Adds a red glow effect on focus */
 }
-
 
 .send-message-button {
   background-color: #007bff; /* Sets the background color to blue */
@@ -312,4 +308,3 @@ footer {
     max-width: 100%; /* The box takes up the full width */
   }
 }
-
